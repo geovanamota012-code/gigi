@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Meu Amor 💖</title>
+<style>
+body, h1, h2, p, input, button, label {
+  font-family: 'Arial', sans-serif;
+  color: #b30000;
+  margin:0; padding:0;
+}
+body {
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+.fade {opacity:0; transform:translateY(20px); transition:opacity 0.8s ease, transform 0.8s ease;}
+.fade.show {opacity:1; transform:translateY(0);}
+h1,h2,p{margin:20px 10px;}
+button{
+  padding:10px 20px; font-size:1.1em; border:none; border-radius:10px;
+  background-color:#b30000;color:#fff; cursor:pointer;
+  transition:transform 0.1s, box-shadow 0.1s; margin-top:20px;
+}
+button:hover{transform:scale(1.05);}
+button:active{transform:scale(0.95); box-shadow:0 2px 5px rgba(179,0,0,0.2);}
+button.pulse:hover{animation:pulse 0.8s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+.section{
+  display:none; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; max-width:500px; padding:20px; box-sizing:border-box; position:relative; z-index:1;
+}
+input{
+  padding:10px; border-radius:20px; border:1px solid #b30000; margin-top:10px;
+  width:250px; font-size:1em; background:#fff; color:#b30000;
+  box-shadow:0 2px 8px rgba(179,0,0,0.5);
+}
+.answerBalloon{
+  margin:15px 0; padding:15px; border-radius:25px; border:1px solid #b30000;
+  background:#fff; color:#b30000; box-shadow:0 0 15px rgba(179,0,0,0.5); max-width:90%;
+}
+.comment{
+  font-weight:bold; font-size:1em; color:#b30000; margin:15px 10px;
+  opacity:0; transform:scale(0.8); transition:opacity 0.8s ease, transform 0.5s ease;
+}
+.comment.show{opacity:1; transform:scale(1);}
+.options{display:flex; flex-direction:column; align-items:flex-start; margin-top:10px;}
+.options label{
+  margin:5px 0; cursor:pointer; padding:8px 12px; border-radius:15px;
+  border:1px solid #b30000; box-shadow:0 2px 8px rgba(179,0,0,0.3); transition:all 0.2s;
+}
+.options input[type="radio"]{display:none;}
+.options input[type="radio"]:checked + label{
+  background-color:#b30000; color:#fff; box-shadow:0 0 12px rgba(179,0,0,0.7);
+}
+.backButton{
+  position:fixed; top:10px; left:10px; background:transparent; color:#b30000;
+  font-size:1.5em; border:none; cursor:pointer; z-index:1000; display:none;
+}
+.particle{
+  position:absolute; border-radius:50%; background:#b30000;
+  box-shadow:0 0 6px 2px #b30000; pointer-events:none; z-index:0;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.5);opacity:1;}50%{transform:translateY(-50px) scale(1);}100%{transform:translateY(-200px) scale(0.5);opacity:0;}}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://docs.google.com/uc?export=download&id=1n3ZzXQpZZHB4vF5GHhnGjXpo7Ti_ZNPW" type="audio/mpeg">
+</audio>
+
+<button id="backBtn" class="backButton" onclick="prevSection()">←</button>
+
+<div id="intro" class="section fade" style="display:flex;">
+  <h1>Bem-vindo meu amor, fiz esse site especialmente para você 💖</h1>
+  <button class="pulse" onclick="nextSection()">começar hehe</button>
+</div>
+
+<div id="q1" class="section fade">
+  <h2>O que mais te lembra a Gigi?</h2>
+  <input type="text" id="a1" placeholder="Escreva sua resposta aqui...">
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c1" class="section fade">
+  <p class="comment">Que fofo meu amor. Te amo mais que tudo 🫶</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q2" class="section fade">
+  <h2>Qual a última coisa que você diria a ela? 🥺</h2>
+  <input type="text" id="a2" placeholder="Escreva sua resposta aqui...">
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c2" class="section fade">
+  <p class="comment">Eita 😳</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q3" class="section fade">
+  <h2>O que ela faz que te deixa mais feliz? ✨</h2>
+  <input type="text" id="a3" placeholder="Escreva sua resposta aqui...">
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c3" class="section fade">
+  <p class="comment">Não sabia que isso te deixava tão feliz KAKAKAKAKKA. Vou fazer sempre hehehe</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q4" class="section fade">
+  <h2>O que a Geovana mais gosta no Daniel?</h2>
+  <div class="options">
+    <input type="radio" id="opt1a" name="q4"><label for="opt1a">o cabelo lindo dele 😍</label>
+    <input type="radio" id="opt1b" name="q4"><label for="opt1b">os olhinhos fofuchos dele 🥺</label>
+    <input type="radio" id="opt1c" name="q4"><label for="opt1c">o sorriso dele (o mais lindo do mundo) 😫</label>
+    <input type="radio" id="opt1d" name="q4"><label for="opt1d">ele todo (delicia) 😳</label>
+  </div>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c4" class="section fade">
+  <p class="comment">você acertou meu amor, eu amo você todinho hehehehehe</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q5" class="section fade">
+  <h2>Quem é mais ciumento?</h2>
+  <div class="options">
+    <input type="radio" id="opt2a" name="q5"><label for="opt2a">Geovana</label>
+    <input type="radio" id="opt2b" name="q5"><label for="opt2b">Daniel</label>
+  </div>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c5" class="section fade">
+  <p class="comment">Essa é fácil né. Todo possessivo delicia 🥵</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q6" class="section fade">
+  <h2>O que você mais gosta nela?</h2>
+  <input type="text" id="a6" placeholder="Escreva sua resposta aqui...">
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+<div id="c6" class="section fade">
+  <p class="comment">Obrigada por me contar, meu amor 💖</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="q7" class="section fade">
+  <p class="comment">Agora chega de perguntas, meu amor. Quero te falar algumas coisas 💖</p>
+  <button class="pulse" onclick="nextSection()">Próxima</button>
+</div>
+
+<div id="finalText" class="section fade">
+  <p class="comment">Você é a pessoa mais incrível do mundo, e cada momento com você me faz mais feliz. Te amo demais 💕</p>
+</div>
+
+<script>
+let current='intro';
+const backBtn=document.getElementById('backBtn');
+const sections=['intro','q1','c1','q2','c2','q3','c3','q4','c4','q5','c5','q6','c6','q7','finalText'];
+const historyStack=[];
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>{
+    s.style.display='none'; 
+    s.classList.remove('show'); 
+    s.querySelectorAll('.comment').forEach(c=>c.classList.remove('show'));
+  });
+  const sec=document.getElementById(id);
+  sec.style.display='flex';
+  setTimeout(()=>{
+    sec.classList.add('show');
+    sec.querySelectorAll('.comment').forEach(c=>c.classList.add('show'));
+  },50);
+  current=id;
+  backBtn.style.display=(id==='intro')?'none':'block';
+}
+
+function nextSection(){
+  // toca música ao interagir
+  const audio=document.getElementById('bgMusic');
+  if(audio.paused){ audio.play().catch(()=>console.log("Clique para ativar o som")); }
+
+  historyStack.push(current);
+  const idx=sections.indexOf(current);
+  if(idx<sections.length-1) showSection(sections[idx+1]);
+}
+
+function prevSection(){const last=historyStack.pop(); if(last) showSection(last);}
+
+// Partículas estrelas vermelhas
+function createParticle(){
+  const p=document.createElement('div');
+  p.classList.add('particle');
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  const size=6+Math.random()*14;
+  p.style.width=p.style.height=size+'px';
+  p.style.background='#b30000';
+  p.style.boxShadow=`0 0 ${size/2}px ${size/2}px #b30000`;
+  p.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),9000);
+}
+setInterval(createParticle,400);
+
+window.onload=()=>{showSection('intro');};
+</script>
+</body>
+</html>
